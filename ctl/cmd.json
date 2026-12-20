@@ -1,1 +1,1 @@
-{"id": 25, "op": "eval", "args": {"js": "(()=>{const els=[...document.querySelectorAll(\"button,a,div[role=menuitem]\")].filter(x=>/^Log out$/i.test((x.innerText||\"\").trim())); if(els.length){els[0].click(); return \"clicked logout\";} return \"not found: \"+document.body.innerText.slice(-500);})()"}}
+{"id": 26, "op": "eval", "args": {"js": "location.href+\" || \"+document.body.innerText.slice(0,600)"}}
