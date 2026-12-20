@@ -1,1 +1,1 @@
-{"id": 23, "op": "eval", "args": {"js": "(()=>{const b=[...document.querySelectorAll(\"button\")].find(x=>!x.innerText.trim()); if(b){b.click(); return \"clicked back-btn\";} return \"nobtn\";})()"}}
+{"id": 24, "op": "eval", "args": {"js": "location.href+\" || \"+document.body.innerText.slice(0,500)"}}
