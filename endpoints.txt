@@ -1,5 +1,5 @@
-api=https://rocks-deluxe-carolina-growth.trycloudflare.com
-ctl=https://listings-gym-faqs-diane.trycloudflare.com
-check=000
-ctlcheck=000
-time=2026-12-20T15:29:34Z
+api=https://poem-pts-serial-psp.trycloudflare.com
+ctl=https://ladies-shade-uniprotkb-mhz.trycloudflare.com
+check=200
+ctlcheck=200
+time=2026-12-20T20:35:01Z
