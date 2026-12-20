@@ -1,1 +1,1 @@
-{"id": 2, "op": "ping", "args": {}}
+{"id": 3, "op": "start", "args": {"width": 1440, "height": 2400}}
