@@ -1,1 +1,1 @@
-{"id": 43, "result": {"ok": true, "value": "{\"tasks\":[],\"media_count\":1,\"queue\":{\"queue_timeout\":3600}}"}}
+{"id": 44, "result": {"ok": true, "value": "200 {\"media\":[{\"name\":\"0ae54302cd74485b945ba70a561719a1.webp\",\"url\":\"/v1/media/0ae54302cd74485b945ba70a561719a1.webp\",\"bytes\":689362,\"mtime\":1797757289,\"kind\":\"image\"}],\"count\":1}"}}
