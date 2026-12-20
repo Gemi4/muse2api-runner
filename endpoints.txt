@@ -1,5 +1,5 @@
-api=https://brands-static-accountability-possibilities.trycloudflare.com
-ctl=https://calvin-jul-handbags-stood.trycloudflare.com
+api=https://mystery-improvements-dip-soundtrack.trycloudflare.com
+ctl=https://anyone-paperback-charlie-computer.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-20T08:49:12Z
+time=2026-12-20T09:09:29Z
