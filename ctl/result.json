@@ -1,1 +1,1 @@
-{"id": 56, "result": {"ok": true, "value": "{\"status\":200,\"first_ms\":7277,\"total_ms\":121067,\"chunks\":173,\"tail\":\": \\\"chatcmpl-e8b02fd52e6c4787b4d0a58f\\\", \\\"object\\\": \\\"chat.completion.chunk\\\", \\\"created\\\": 1797758930, \\\"model\\\": \\\"muse-spark\\\", \\\"choices\\\": [{\\\"index\\\": 0, \\\"delta\\\": {}, \\\"finish_reason\\\": \\\"stop\\\"}]}\\n\\ndata: [DONE]\\n\\n\"}"}}
+{"id": 57, "result": {"ok": true, "pong": true, "t": 1797759404.4893541}}
