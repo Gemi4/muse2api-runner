@@ -13,6 +13,8 @@ jobs:
   serve:
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -82,6 +84,15 @@ jobs:
           echo "CTL_URL=$C"
           echo "==========================================="
           curl -sS --max-time 25 -o /dev/null -w "api_tunnel_http=%{http_code}\n" "$A/healthz" || true
+
+      - name: Publish endpoints
+        run: |
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          printf "api=%s\nctl=%s\ntime=%s\n" "$API_URL" "$CTL_URL" "$(date -u +%FT%TZ)" > endpoints.txt
+          git add endpoints.txt
+          git commit -m "endpoints $(date -u +%FT%TZ)" || true
+          git push || true
 
       - name: Keep alive
         run: |
