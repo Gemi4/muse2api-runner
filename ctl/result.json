@@ -1,1 +1,1 @@
-{"id": 41, "result": {"ok": true, "value": "{\"id\":\"chatcmpl-807f824585fd494997aec1aa\",\"object\":\"chat.completion\",\"created\":1797757159,\"model\":\"muse-spark\",\"choices\":[{\"index\":0,\"finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"\u4f60\u597d\"}}],\"usage\":{\"prompt_tokens\":0,\"completion_tokens\":0,\"total_tokens\":0}}"}}
+{"id": 42, "result": {"ok": true, "value": "200 [object Promise]"}}
