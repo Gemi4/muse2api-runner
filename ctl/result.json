@@ -1,1 +1,1 @@
-{"id": 62, "result": {"ok": true, "value": "[{\"ok\":true,\"label\":\"Muse-QQ3893\",\"use_count\":19,\"expires_at\":1797930549}]"}}
+{"id": 63, "result": {"ok": true, "value": "{\"status\":200,\"first_ms\":4903,\"total_ms\":13414,\"chunks\":58,\"tail\":\"object\\\": \\\"chat.completion.chunk\\\", \\\"created\\\": 1797759569, \\\"model\\\": \\\"muse-spark\\\", \\\"choices\\\": [{\\\"index\\\": 0, \\\"delta\\\": {}, \\\"finish_reason\\\": \\\"stop\\\"}]}\\n\\ndata: [DONE]\\n\\n\"}"}}
