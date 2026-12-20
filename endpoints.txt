@@ -1,0 +1,3 @@
+api=https://theory-enrolled-simply-fighting.trycloudflare.com
+ctl=https://telling-ecological-notifications-labels.trycloudflare.com
+time=2026-12-20T08:40:15Z
