@@ -1,1 +1,1 @@
-{"id": 13, "op": "eval", "args": {"js": "document.body.innerText.slice(0,1200) + \"\\n---LINKS---\\n\" + [...document.querySelectorAll(\"a,button\")].map(e=>e.tagName+\":\"+(e.innerText||\"\").trim().slice(0,30)).join(\" | \").slice(0,800)"}}
+{"id": 14, "op": "cookies", "args": {}}
