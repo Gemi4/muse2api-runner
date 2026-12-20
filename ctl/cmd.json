@@ -1,1 +1,1 @@
-{"id": 15, "op": "eval", "args": {"js": "JSON.stringify(document.cookie.split(\";\").map(x=>x.split(\"=\")[0]))"}}
+{"id": 16, "op": "cookies", "args": {}}
