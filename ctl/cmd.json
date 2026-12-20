@@ -1,1 +1,1 @@
-{"id": 61, "op": "goto", "args": {"url": "http://127.0.0.1:18610/admin", "wait": 2}}
+{"id": 62, "op": "eval", "args": {"js": "fetch(\"/admin/accounts\",{headers:{\"x-api-key\":\"m2a_124c91dc1bdee64e26364c3789f9dcb065b0b8e86d110b02\"}}).then(r=>r.text()).then(t=>{const j=JSON.parse(t); return JSON.stringify(j.accounts.map(a=>({ok:a.ok,label:a.label,use_count:a.use_count,expires_at:a.expires_at})))});", "await_promise": true}}
