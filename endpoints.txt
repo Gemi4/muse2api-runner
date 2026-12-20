@@ -1,5 +1,5 @@
-api=https://sold-stomach-avatar-costume.trycloudflare.com
-ctl=https://enable-chairs-turning-enemies.trycloudflare.com
+api=https://partners-keeps-receiving-elizabeth.trycloudflare.com
+ctl=https://gradually-outsourcing-sandy-subsequent.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-20T09:38:35Z
+time=2026-12-20T10:24:54Z
