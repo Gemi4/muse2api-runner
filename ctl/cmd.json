@@ -1,1 +1,1 @@
-{"id": 26, "op": "eval", "args": {"js": "location.href+\" || \"+document.body.innerText.slice(0,600)"}}
+{"id": 27, "op": "eval", "args": {"js": "(()=>{const els=[...document.querySelectorAll(\"button,a\")].filter(x=>/^Create new account$/i.test((x.innerText||\"\").trim())); if(els.length){els[0].click(); return \"clicked Create new account\";} return \"notfound\";})()"}}
