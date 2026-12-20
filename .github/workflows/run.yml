@@ -1,0 +1,89 @@
+name: muse2api-runner
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */5 * * *"
+
+concurrency:
+  group: muse2api-runner
+  cancel-in-progress: true
+
+jobs:
+  serve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: |
+          python -m pip install -q -r requirements.txt
+
+      - name: Detect browser
+        run: |
+          CHROME=""
+          for b in /usr/bin/google-chrome /usr/bin/google-chrome-stable /opt/google/chrome/google-chrome /usr/bin/chromium /usr/bin/chromium-browser; do
+            if [ -x "$b" ]; then CHROME="$b"; break; fi
+          done
+          echo "CHROME=$CHROME"
+          if [ -z "$CHROME" ]; then
+            echo "::error::no chrome found"; ls /opt || true; exit 1
+          fi
+          echo "MUSE2API_CHROMIUM=$CHROME" >> "$GITHUB_ENV"
+          "$CHROME" --version || true
+
+      - name: Start muse2api
+        env:
+          MUSE2API_KEY: ${{ secrets.MUSE2API_KEY }}
+          MUSE2API_HOST: 127.0.0.1
+          MUSE2API_PORT: "18610"
+          MUSE2API_CDP_PORT: "19210"
+          MUSE2API_CONCURRENCY: "2"
+        run: |
+          mkdir -p data
+          nohup python -m uvicorn app:app --host 127.0.0.1 --port 18610 > data/server.log 2>&1 &
+          sleep 4
+          curl -sS -o /dev/null -w "healthz_http=%{http_code}\n" http://127.0.0.1:18610/healthz || true
+          tail -5 data/server.log || true
+
+      - name: Start control bridge
+        env:
+          MUSE2API_KEY: ${{ secrets.MUSE2API_KEY }}
+          CTL_PORT: "18611"
+          CTL_CDP_PORT: "19333"
+        run: |
+          nohup python -m uvicorn bridge:app --host 127.0.0.1 --port 18611 > data/bridge.log 2>&1 &
+          sleep 2
+          curl -sS http://127.0.0.1:18611/ping; echo
+          tail -5 data/bridge.log || true
+
+      - name: Start tunnels
+        run: |
+          curl -sSL -o cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+          chmod +x cloudflared
+          nohup ./cloudflared tunnel --no-autoupdate --url http://127.0.0.1:18610 > data/cf_api.log 2>&1 &
+          nohup ./cloudflared tunnel --no-autoupdate --url http://127.0.0.1:18611 > data/cf_ctl.log 2>&1 &
+          A=""; C=""
+          for i in $(seq 1 25); do
+            A=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' data/cf_api.log | head -1)
+            C=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' data/cf_ctl.log | head -1)
+            if [ -n "$A" ] && [ -n "$C" ]; then break; fi
+            sleep 2
+          done
+          echo "API_URL=$A" >> $GITHUB_ENV
+          echo "CTL_URL=$C" >> $GITHUB_ENV
+          echo "================ ENDPOINTS ================"
+          echo "API_URL=$A"
+          echo "CTL_URL=$C"
+          echo "==========================================="
+          curl -sS --max-time 25 -o /dev/null -w "api_tunnel_http=%{http_code}\n" "$A/healthz" || true
+
+      - name: Keep alive
+        run: |
+          echo "server running, sleeping until next scheduled run cancels this job"
+          sleep 20400
