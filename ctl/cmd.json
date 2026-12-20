@@ -1,1 +1,1 @@
-{"id": 54, "op": "eval", "args": {"js": "fetch(\"/admin/tasks\",{headers:{\"x-api-key\":\"m2a_124c91dc1bdee64e26364c3789f9dcb065b0b8e86d110b02\"}}).then(r=>r.text()).then(t=>t.slice(0,400))", "await_promise": true}}
+{"id": 55, "op": "eval", "args": {"js": "fetch(\"/admin/status\",{headers:{\"x-api-key\":\"m2a_124c91dc1bdee64e26364c3789f9dcb065b0b8e86d110b02\"}}).then(r=>r.text())", "await_promise": true}}
