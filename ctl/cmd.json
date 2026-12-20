@@ -1,1 +1,1 @@
-{"id": 21, "op": "eval", "args": {"js": "history.back(); \"back\""}}
+{"id": 22, "op": "eval", "args": {"js": "location.href+\" || \"+document.body.innerText.slice(0,400)"}}
