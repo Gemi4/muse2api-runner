@@ -1,1 +1,1 @@
-{"id": 58, "op": "eval", "args": {"js": "fetch(\"/admin/accounts\",{headers:{\"x-api-key\":\"m2a_124c91dc1bdee64e26364c3789f9dcb065b0b8e86d110b02\"}}).then(r=>r.text()).then(t=>{const j=JSON.parse(t); return JSON.stringify(j.accounts.map(a=>({ok:a.ok,note:a.note,last_used:a.last_used,use_count:a.use_count,synced_at:a.synced_at,expires_at:a.expires_at})))});", "await_promise": true}}
+{"id": 59, "op": "ping", "args": {}}
