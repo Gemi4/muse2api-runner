@@ -1,1 +1,1 @@
-{"id": 46, "op": "eval", "args": {"js": "fetch(\"/admin/files\",{headers:{\"x-api-key\":\"m2a_124c91dc1bdee64e26364c3789f9dcb065b0b8e86d110b02\"}}).then(r=>r.text().then(t=>r.status+\" \"+t.slice(0,600)))", "await_promise": true}}
+{"id": 47, "op": "cookies", "args": {}}
