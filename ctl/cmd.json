@@ -1,1 +1,1 @@
-{"id": 33, "op": "eval", "args": {"js": "location.href+\" || \"+document.body.innerText.slice(0,500)"}}
+{"id": 34, "op": "eval", "args": {"js": "fetch(\"/api/session\",{credentials:\"include\"}).then(r=>r.text())", "await_promise": true}}
