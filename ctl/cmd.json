@@ -1,1 +1,1 @@
-{"id": 4, "op": "goto", "args": {"url": "https://muse.ai/", "wait": 7}}
+{"id": 5, "op": "eval", "args": {"js": "location.href + \" || \" + document.title + \" || \" + document.body.innerText.slice(0,800)"}}
