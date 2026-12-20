@@ -1,1 +1,1 @@
-{"id": 42, "result": {"ok": true, "value": "200 [object Promise]"}}
+{"id": 43, "result": {"ok": true, "value": "{\"tasks\":[],\"media_count\":1,\"queue\":{\"queue_timeout\":3600}}"}}
