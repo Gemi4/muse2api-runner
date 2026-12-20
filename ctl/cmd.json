@@ -1,1 +1,1 @@
-{"id": 35, "op": "cookies", "args": {}}
+{"id": 36, "op": "goto", "args": {"url": "http://127.0.0.1:18610/admin", "wait": 3}}
