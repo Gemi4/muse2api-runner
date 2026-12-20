@@ -1,5 +1,5 @@
-api=https://mystery-improvements-dip-soundtrack.trycloudflare.com
-ctl=https://anyone-paperback-charlie-computer.trycloudflare.com
+api=https://sold-stomach-avatar-costume.trycloudflare.com
+ctl=https://enable-chairs-turning-enemies.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-20T09:09:29Z
+time=2026-12-20T09:38:35Z
