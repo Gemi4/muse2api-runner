@@ -105,7 +105,13 @@ jobs:
           printf "api=%s\nctl=%s\ncheck=%s\nctlcheck=%s\ntime=%s\n" "$API_URL" "$CTL_URL" "${API_CHECK:-none}" "${CTL_CHECK:-none}" "$(date -u +%FT%TZ)" > endpoints.txt
           git add endpoints.txt
           git commit -m "endpoints $(date -u +%FT%TZ)" || true
-          git push || true
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase -q origin main >/dev/null 2>&1 || true
+            if git push -q origin HEAD:main; then echo "pushed endpoints (try $i)"; break; fi
+            echo "push retry $i"
+            sleep 3
+          done
+          git log --oneline -1
 
       - name: Keep alive
         run: |
