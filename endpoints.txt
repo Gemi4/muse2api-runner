@@ -1,4 +1,5 @@
-api=https://historical-root-doubt-meat.trycloudflare.com
-ctl=https://bon-recordings-harvest-moment.trycloudflare.com
-check=000
-time=2026-12-20T08:44:02Z
+api=https://brands-static-accountability-possibilities.trycloudflare.com
+ctl=https://calvin-jul-handbags-stood.trycloudflare.com
+check=200
+ctlcheck=200
+time=2026-12-20T08:49:12Z
