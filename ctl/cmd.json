@@ -1,1 +1,1 @@
-{"id": 18, "op": "eval", "args": {"js": "fetch(\"/api/session\",{credentials:\"include\"}).then(r=>r.text())", "await_promise": true}}
+{"id": 19, "op": "cookies", "args": {}}
