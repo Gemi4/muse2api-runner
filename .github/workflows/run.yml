@@ -2,6 +2,8 @@ name: muse2api-runner
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 */5 * * *"
 
 concurrency:
   group: muse2api-runner
@@ -15,6 +17,14 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+
+      - name: Restore saved account state
+        env:
+          MUSE_STATE_PASS: ${{ secrets.MUSE_STATE_PASS }}
+        run: |
+          mkdir -p data state
+          python3 tools/state_sync.py restore || true
+          wc -c data/accounts.json || true
 
       - uses: actions/setup-python@v5
         with:
@@ -111,7 +121,9 @@ jobs:
           done
           git log --oneline -1
 
-      - name: Keep alive
+      - name: Keep alive + persist account state
+        env:
+          MUSE_STATE_PASS: ${{ secrets.MUSE_STATE_PASS }}
         run: |
-          echo "server running, sleeping until next scheduled run cancels this job"
-          sleep 20400
+          echo "server running; persist account state and wait for next scheduled run"
+          python3 tools/state_sync.py loop
