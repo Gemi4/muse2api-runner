@@ -1,1 +1,1 @@
-{"id": 58, "result": {"ok": true, "value": "[{\"ok\":true,\"note\":\"\",\"last_used\":1797759096.1118622,\"use_count\":19,\"synced_at\":1797759103,\"expires_at\":1797930549}]"}}
+{"id": 58, "result": {"ok": false, "err": "browser not started"}}
