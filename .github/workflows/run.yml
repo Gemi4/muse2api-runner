@@ -86,15 +86,23 @@ jobs:
           echo "API_URL=$A"
           echo "CTL_URL=$C"
           echo "==========================================="
-          CODE=$(curl -sS --max-time 25 -o /dev/null -w "%{http_code}" "$A/healthz" || true)
+          CODE=000; CCODE=000
+          for i in 1 2 3 4 5; do
+            CODE=$(curl -sS --max-time 20 -o /dev/null -w "%{http_code}" "$A/healthz" || true)
+            CCODE=$(curl -sS --max-time 20 -o /dev/null -w "%{http_code}" "$C/ping" || true)
+            echo "try $i: api=$CODE ctl=$CCODE"
+            if [ "$CODE" = "200" ] && [ "$CCODE" = "200" ]; then break; fi
+            sleep 6
+          done
           echo "API_CHECK=$CODE" >> $GITHUB_ENV
-          echo "api_tunnel_http=$CODE"
+          echo "CTL_CHECK=$CCODE" >> $GITHUB_ENV
+          echo "api_tunnel_http=$CODE ctl_tunnel_http=$CCODE"
 
       - name: Publish endpoints
         run: |
           git config user.email "actions@users.noreply.github.com"
           git config user.name "github-actions"
-          printf "api=%s\nctl=%s\ncheck=%s\ntime=%s\n" "$API_URL" "$CTL_URL" "${API_CHECK:-none}" "$(date -u +%FT%TZ)" > endpoints.txt
+          printf "api=%s\nctl=%s\ncheck=%s\nctlcheck=%s\ntime=%s\n" "$API_URL" "$CTL_URL" "${API_CHECK:-none}" "${CTL_CHECK:-none}" "$(date -u +%FT%TZ)" > endpoints.txt
           git add endpoints.txt
           git commit -m "endpoints $(date -u +%FT%TZ)" || true
           git push || true

@@ -146,6 +146,14 @@ def op_stop():
     return {"ok": True}
 
 
+def op_httpget(url: str, timeout: float = 20.0):
+    try:
+        r = rq.get(url, timeout=timeout)
+        return {"ok": True, "status": r.status_code, "text": r.text[:800]}
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "err": str(exc)[:300]}
+
+
 def run_op(cmd: dict) -> dict:
     op = cmd.get("op")
     args = cmd.get("args") or {}
@@ -163,6 +171,8 @@ def run_op(cmd: dict) -> dict:
         return op_stop()
     if op == "ping":
         return {"ok": True, "pong": True, "t": time.time()}
+    if op == "httpget":
+        return op_httpget(args.get("url", "http://127.0.0.1:18610/healthz"), float(args.get("timeout", 20.0)))
     return {"ok": False, "err": f"unknown op {op}"}
 
 
