@@ -1,1 +1,1 @@
-{"id": 39, "op": "eval", "args": {"js": "fetch(\"/admin/accounts/f93e29530ee6/test\",{method:\"POST\",headers:{\"x-api-key\":\"m2a_124c91dc1bdee64e26364c3789f9dcb065b0b8e86d110b02\"}}).then(r=>r.text())", "await_promise": true}}
+{"id": 40, "op": "eval", "args": {"js": "fetch(\"/v1/models\",{headers:{\"Authorization\":\"Bearer m2a_124c91dc1bdee64e26364c3789f9dcb065b0b8e86d110b02\"}}).then(r=>r.text())", "await_promise": true}}
