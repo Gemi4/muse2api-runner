@@ -1,1 +1,1 @@
-{"id": 64, "result": {"ok": true, "value": "{\"ms\":13162,\"status\":200,\"out\":\"I can't respond right now because you\u2019ve asked for content that goes against the\"}"}}
+{"id": 64, "result": {"ok": false, "err": "browser not started"}}
