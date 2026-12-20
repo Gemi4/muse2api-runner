@@ -1,1 +1,1 @@
-{"id": 17, "result": {"ok": true, "value": "200 "}}
+{"id": 18, "result": {"ok": true, "value": "{\"status\":\"none\",\"vm_selection\":{\"revision\":3,\"override\":null,\"selectedMigrationSource\":null},\"cvm_eligibility\":{\"observedAtMs\":1797756799195,\"state\":\"NOT_ELIGIBLE\"}}"}}
