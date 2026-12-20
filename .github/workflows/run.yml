@@ -58,6 +58,9 @@ jobs:
           MUSE2API_KEY: ${{ secrets.MUSE2API_KEY }}
           CTL_PORT: "18611"
           CTL_CDP_PORT: "19333"
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          GH_POLL: "4"
         run: |
           nohup python -m uvicorn bridge:app --host 127.0.0.1 --port 18611 > data/bridge.log 2>&1 &
           sleep 2
@@ -83,13 +86,15 @@ jobs:
           echo "API_URL=$A"
           echo "CTL_URL=$C"
           echo "==========================================="
-          curl -sS --max-time 25 -o /dev/null -w "api_tunnel_http=%{http_code}\n" "$A/healthz" || true
+          CODE=$(curl -sS --max-time 25 -o /dev/null -w "%{http_code}" "$A/healthz" || true)
+          echo "API_CHECK=$CODE" >> $GITHUB_ENV
+          echo "api_tunnel_http=$CODE"
 
       - name: Publish endpoints
         run: |
           git config user.email "actions@users.noreply.github.com"
           git config user.name "github-actions"
-          printf "api=%s\nctl=%s\ntime=%s\n" "$API_URL" "$CTL_URL" "$(date -u +%FT%TZ)" > endpoints.txt
+          printf "api=%s\nctl=%s\ncheck=%s\ntime=%s\n" "$API_URL" "$CTL_URL" "${API_CHECK:-none}" "$(date -u +%FT%TZ)" > endpoints.txt
           git add endpoints.txt
           git commit -m "endpoints $(date -u +%FT%TZ)" || true
           git push || true

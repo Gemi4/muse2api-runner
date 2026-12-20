@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""muse2api GitHub Actions 控制桥：通过 HTTP 操控登录用的 Chromium（CDP）。"""
+"""muse2api GitHub Actions 控制桥：通过 HTTP 或 GitHub 文件队列操控登录用的 Chromium（CDP）。"""
 from __future__ import annotations
 
 import base64
+import json
 import os
 import subprocess
 import threading
 import time
-import urllib.request
 
+import requests as rq
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from cdp import CDP, http_json
@@ -18,6 +18,9 @@ from cdp import CDP, http_json
 KEY = os.environ.get("MUSE2API_KEY", "")
 CDP_PORT = int(os.environ.get("CTL_CDP_PORT", "19333"))
 PROFILE = os.environ.get("CTL_PROFILE", os.path.join(os.getcwd(), ".login-profile"))
+GH_TOKEN = os.environ.get("GH_TOKEN", "")
+GH_REPO = os.environ.get("GH_REPO", "")
+GH_POLL = float(os.environ.get("GH_POLL", "4"))
 
 app = FastAPI()
 _state = {"proc": None, "cdp": None, "lock": threading.Lock()}
@@ -45,14 +48,8 @@ class ClickReq(BaseModel):
     selector: str | None = None
 
 
-@app.get("/ping")
-def ping():
-    return {"ok": True, "t": time.time()}
-
-
-@app.post("/start")
-def start(req: Request):
-    check(req)
+# ---------------- core ops ----------------
+def op_start():
     with _state["lock"]:
         if _state["cdp"] is not None:
             try:
@@ -72,7 +69,7 @@ def start(req: Request):
         log = open(os.path.join(os.getcwd(), "ctlbrowser.log"), "ab")
         _state["proc"] = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT)
         last = None
-        for _ in range(90):
+        for _ in range(60):
             try:
                 lst = http_json(f"http://127.0.0.1:{CDP_PORT}/json/list")
                 pages = [t for t in lst if t.get("type") == "page"]
@@ -84,81 +81,61 @@ def start(req: Request):
             except Exception as exc:  # noqa: BLE001
                 last = exc
                 time.sleep(1)
-        raise HTTPException(500, f"chromium start timeout: {last}")
+        return {"ok": False, "err": f"chromium start timeout: {last}"}
 
 
-def _cdp() -> CDP:
-    if _state["cdp"] is None:
-        raise HTTPException(400, "browser not started")
+def _cdp() -> CDP | None:
     return _state["cdp"]
 
 
-@app.post("/goto")
-def goto(req: Request, body: GotoReq):
-    check(req)
+def op_goto(url: str, wait: float = 4.0):
     c = _cdp()
+    if c is None:
+        return {"ok": False, "err": "browser not started"}
     try:
-        c.send("Page.navigate", {"url": body.url})
-    except Exception as exc:  # noqa: BLE001
-        return {"ok": False, "err": str(exc)[:200]}
-    time.sleep(body.wait)
-    try:
-        title = c.js("document.title")
-        url = c.js("location.href")
-        text = c.js("document.body ? document.body.innerText.slice(0, 2000) : ''")
-        return {"ok": True, "url": url, "title": title, "text": text}
-    except Exception as exc:  # noqa: BLE001
-        return {"ok": False, "err": str(exc)[:200]}
-
-
-@app.post("/eval")
-def ev(req: Request, body: EvalReq):
-    check(req)
-    c = _cdp()
-    try:
-        v = c.js(body.js, await_promise=body.await_promise)
-        return {"ok": True, "value": v}
+        c.send("Page.navigate", {"url": url})
+        time.sleep(wait)
+        return {"ok": True, "url": c.js("location.href"), "title": c.js("document.title"),
+                "text": c.js("document.body ? document.body.innerText.slice(0, 2000) : ''")}
     except Exception as exc:  # noqa: BLE001
         return {"ok": False, "err": str(exc)[:300]}
 
 
-@app.post("/click")
-def click(req: Request, body: ClickReq):
-    check(req)
+def op_eval(js: str, await_promise: bool = False):
     c = _cdp()
-    if body.selector:
-        v = c.js("(()=>{const e=document.querySelector(%r); if(!e) return null; e.click(); return 'ok';})()" % body.selector)
-        return {"ok": True, "value": v}
-    x, y = body.x or 0, body.y or 0
-    for ev in ("mouseMoved", "mousePressed", "mouseReleased"):
-        p = {"type": ev, "x": x, "y": y, "button": "left" if ev != "mouseMoved" else "none", "clickCount": 1}
-        if ev == "mousePressed":
-            p["buttons"] = 1
-        c.send("Input.dispatchMouseEvent", p)
-    return {"ok": True}
-
-
-@app.get("/shot")
-def shot(req: Request):
-    check(req)
-    c = _cdp()
-    data = c.send("Page.captureScreenshot", {"format": "png"})["result"]["data"]
-    return {"ok": True, "b64": data}
-
-
-@app.get("/cookies")
-def cookies(req: Request):
-    check(req)
-    c = _cdp()
-    arr = c.send("Network.getAllCookies")["result"]["cookies"]
-    return {"ok": True, "cookies": arr}
-
-
-@app.post("/stop")
-def stop(req: Request):
-    check(req)
+    if c is None:
+        return {"ok": False, "err": "browser not started"}
     try:
-        if _state["cdp"]:
+        return {"ok": True, "value": c.js(js, await_promise=await_promise)}
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "err": str(exc)[:300]}
+
+
+def op_shot():
+    c = _cdp()
+    if c is None:
+        return {"ok": False, "err": "browser not started"}
+    try:
+        data = c.send("Page.captureScreenshot", {"format": "png"})["result"]["data"]
+        return {"ok": True, "b64": data}
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "err": str(exc)[:300]}
+
+
+def op_cookies():
+    c = _cdp()
+    if c is None:
+        return {"ok": False, "err": "browser not started"}
+    try:
+        arr = c.send("Network.getAllCookies")["result"]["cookies"]
+        return {"ok": True, "cookies": arr}
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "err": str(exc)[:300]}
+
+
+def op_stop():
+    try:
+        if _state["cdp"] is not None:
             _state["cdp"].close()
     except Exception:  # noqa: BLE001
         pass
@@ -167,3 +144,120 @@ def stop(req: Request):
     if p and p.poll() is None:
         p.terminate()
     return {"ok": True}
+
+
+def run_op(cmd: dict) -> dict:
+    op = cmd.get("op")
+    args = cmd.get("args") or {}
+    if op == "start":
+        return op_start()
+    if op == "goto":
+        return op_goto(args.get("url", "about:blank"), float(args.get("wait", 4.0)))
+    if op == "eval":
+        return op_eval(args.get("js", "1"), bool(args.get("await_promise", False)))
+    if op == "shot":
+        return op_shot()
+    if op == "cookies":
+        return op_cookies()
+    if op == "stop":
+        return op_stop()
+    if op == "ping":
+        return {"ok": True, "pong": True, "t": time.time()}
+    return {"ok": False, "err": f"unknown op {op}"}
+
+
+# ---------------- HTTP endpoints ----------------
+@app.get("/ping")
+def ping():
+    return {"ok": True, "t": time.time()}
+
+
+@app.post("/start")
+def start(req: Request):
+    check(req)
+    return op_start()
+
+
+@app.post("/goto")
+def goto(req: Request, body: GotoReq):
+    check(req)
+    return op_goto(body.url, body.wait)
+
+
+@app.post("/eval")
+def ev(req: Request, body: EvalReq):
+    check(req)
+    return op_eval(body.js, body.await_promise)
+
+
+@app.get("/shot")
+def shot(req: Request):
+    check(req)
+    return op_shot()
+
+
+@app.get("/cookies")
+def cookies(req: Request):
+    check(req)
+    return op_cookies()
+
+
+@app.post("/stop")
+def stop(req: Request):
+    check(req)
+    return op_stop()
+
+
+# ---------------- GitHub file-queue loop ----------------
+def _gh_headers():
+    return {"Authorization": f"Bearer {GH_TOKEN}", "Accept": "application/vnd.github+json"}
+
+
+def _gh_get(path: str):
+    r = rq.get(f"https://api.github.com/repos/{GH_REPO}/contents/{path}",
+               headers=_gh_headers(), timeout=20)
+    if r.status_code == 200:
+        j = r.json()
+        return base64.b64decode(j.get("content", "")).decode("utf-8", "ignore"), j.get("sha")
+    return None, None
+
+
+def _gh_put(path: str, text: str, sha: str | None, msg: str):
+    body = {"message": msg, "content": base64.b64encode(text.encode()).decode(), "branch": "main"}
+    if sha:
+        body["sha"] = sha
+    r = rq.put(f"https://api.github.com/repos/{GH_REPO}/contents/{path}",
+               headers=_gh_headers(), json=body, timeout=30)
+    return r.status_code
+
+
+def gh_loop():
+    last = 0
+    while True:
+        try:
+            ctext, csha = _gh_get("ctl/cmd.json")
+            if ctext:
+                cmd = json.loads(ctext)
+                cid = int(cmd.get("id", 0))
+                if cid != last:
+                    last = cid
+                    res = run_op(cmd)
+                    try:
+                        out = json.dumps({"id": cid, "result": res})
+                        if len(out) > 900000:
+                            out = json.dumps({"id": cid, "result": {"ok": res.get("ok"), "trunc": True}})
+                        _, rsha = _gh_get("ctl/result.json")
+                        st = _gh_put("ctl/result.json", out, rsha, f"ctl result {cid}")
+                        if st not in (200, 201):
+                            time.sleep(1)
+                            _, rsha = _gh_get("ctl/result.json")
+                            _gh_put("ctl/result.json", out, rsha, f"ctl result {cid} (retry)")
+                    except Exception:  # noqa: BLE001
+                        pass
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(GH_POLL)
+
+
+if GH_TOKEN and GH_REPO:
+    threading.Thread(target=gh_loop, daemon=True).start()
