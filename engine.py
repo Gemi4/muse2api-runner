@@ -322,6 +322,11 @@ def _open_public_ref_image(url: str):
     raise urllib.error.URLError("参考图重定向次数过多")
 
 
+import os as _os_timepatch
+_STOP_GRACE_TICKS = max(20, int(_os_timepatch.environ.get("MUSE2API_STOP_GRACE_TICKS", "1500")))
+_n_stop_patch = _STOP_GRACE_TICKS
+
+
 class MuseEngine:
     def __init__(self, cfg):
         self.cfg = cfg
@@ -2223,8 +2228,8 @@ class MuseEngine:
                 # Stop 按钮消失说明前端生成结束；放宽至连续 10 次（约 0.6s）消抖，避免多气泡切换瞬间误断流 (#85)
                 if not has_stop and stable >= 10:
                     return
-                # Stop 按钮仍在时助手可能处于后台检索/多阶段思考，允许等待至 stable >= 1500（约 90s，总时长仍受 deadline 约束）(#85)
-                if has_stop and stable >= 1500:
+                # Stop 按钮仍在时助手可能处于后台检索/多阶段思考，允许等待至 stable >= 阈值（默认 1500≈90s；可用 MUSE2API_STOP_GRACE_TICKS 调小以加快返回）
+                if has_stop and stable >= _STOP_GRACE_TICKS:
                     return
 
         raise MuseGenerationError("等待助手回复超时")

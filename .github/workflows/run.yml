@@ -2,6 +2,8 @@ name: muse2api-runner
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 */5 * * *"
 
 concurrency:
   group: muse2api-runner
@@ -52,6 +54,7 @@ jobs:
           MUSE2API_PORT: "18610"
           MUSE2API_CDP_PORT: "19210"
           MUSE2API_CONCURRENCY: "2"
+          MUSE2API_STOP_GRACE_TICKS: "130"
         run: |
           mkdir -p data
           nohup python -m uvicorn app:app --host 127.0.0.1 --port 18610 > data/server.log 2>&1 &
