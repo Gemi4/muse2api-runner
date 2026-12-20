@@ -1,1 +1,1 @@
-{"id": 7, "op": "eval", "args": {"js": "location.href + \" || \" + document.body.innerText.slice(0,400)"}}
+{"id": 8, "op": "eval", "args": {"js": "JSON.stringify([...document.querySelectorAll(\"input,button\")].map(e=>({t:e.tagName,ty:e.type||\"\",n:e.name||\"\",ph:e.placeholder||\"\",tx:(e.innerText||\"\").slice(0,30),cl:e.className.slice(0,40)})).slice(0,30))"}}
