@@ -1,3 +1,4 @@
-api=https://theory-enrolled-simply-fighting.trycloudflare.com
-ctl=https://telling-ecological-notifications-labels.trycloudflare.com
-time=2026-12-20T08:40:15Z
+api=https://historical-root-doubt-meat.trycloudflare.com
+ctl=https://bon-recordings-harvest-moment.trycloudflare.com
+check=000
+time=2026-12-20T08:44:02Z
