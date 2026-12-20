@@ -1,1 +1,1 @@
-{"id": 3, "op": "start", "args": {"width": 1440, "height": 2400}}
+{"id": 4, "op": "goto", "args": {"url": "https://muse.ai/", "wait": 7}}
