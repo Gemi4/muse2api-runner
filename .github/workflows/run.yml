@@ -2,8 +2,6 @@ name: muse2api-runner
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 */5 * * *"
 
 concurrency:
   group: muse2api-runner
