@@ -1,5 +1,5 @@
-api=https://willing-minutes-lawrence-losses.trycloudflare.com
-ctl=https://organ-aerospace-approved-navigation.trycloudflare.com
+api=https://songs-publisher-transcripts-wrap.trycloudflare.com
+ctl=https://believed-looks-tough-colored.trycloudflare.com
 check=000
 ctlcheck=000
-time=2026-12-21T15:40:17Z
+time=2026-12-21T20:30:05Z
