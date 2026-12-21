@@ -1,5 +1,5 @@
-api=https://hand-highland-bristol-camps.trycloudflare.com
-ctl=https://foods-transport-indoor-medical.trycloudflare.com
-check=200
-ctlcheck=200
-time=2026-12-21T10:43:32Z
+api=https://willing-minutes-lawrence-losses.trycloudflare.com
+ctl=https://organ-aerospace-approved-navigation.trycloudflare.com
+check=000
+ctlcheck=000
+time=2026-12-21T15:40:17Z
