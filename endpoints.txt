@@ -1,5 +1,5 @@
-api=https://islamic-accessing-campaign-rights.trycloudflare.com
-ctl=https://chemicals-smoke-agreed-copying.trycloudflare.com
+api=https://michigan-root-trailer-remember.trycloudflare.com
+ctl=https://eminem-sunglasses-sized-burlington.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-21T00:44:28Z
+time=2026-12-21T05:52:42Z
