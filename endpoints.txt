@@ -1,5 +1,5 @@
-api=https://michigan-root-trailer-remember.trycloudflare.com
-ctl=https://eminem-sunglasses-sized-burlington.trycloudflare.com
+api=https://hand-highland-bristol-camps.trycloudflare.com
+ctl=https://foods-transport-indoor-medical.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-21T05:52:42Z
+time=2026-12-21T10:43:32Z
