@@ -1,5 +1,5 @@
-api=https://worm-attraction-sol-customers.trycloudflare.com
-ctl=https://tent-declaration-save-diagnostic.trycloudflare.com
+api=https://phrase-baltimore-provision-comfortable.trycloudflare.com
+ctl=https://cached-taxi-hands-literary.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-22T00:37:55Z
+time=2026-12-22T05:40:08Z
