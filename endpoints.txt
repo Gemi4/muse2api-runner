@@ -1,5 +1,5 @@
-api=https://ron-eur-announcement-combining.trycloudflare.com
-ctl=https://gentleman-roots-phoenix-strengthen.trycloudflare.com
+api=https://seattle-drum-sao-subsidiary.trycloudflare.com
+ctl=https://powerful-min-state-village.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-23T00:34:52Z
+time=2026-12-23T05:40:52Z
