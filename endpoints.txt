@@ -1,5 +1,5 @@
-api=https://seattle-drum-sao-subsidiary.trycloudflare.com
-ctl=https://powerful-min-state-village.trycloudflare.com
+api=https://amplifier-detroit-viewers-ceiling.trycloudflare.com
+ctl=https://pin-fur-commissions-blocking.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-23T05:40:52Z
+time=2026-12-23T10:39:57Z
