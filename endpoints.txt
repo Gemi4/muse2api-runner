@@ -1,5 +1,5 @@
-api=https://submitted-vat-archived-bibliography.trycloudflare.com
-ctl=https://revelation-mean-tried-dame.trycloudflare.com
+api=https://solid-goat-mileage-writers.trycloudflare.com
+ctl=https://hospitality-month-deviation-potatoes.trycloudflare.com
 check=000
 ctlcheck=000
-time=2026-12-23T15:39:34Z
+time=2026-12-23T20:29:46Z
