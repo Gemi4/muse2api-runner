@@ -1,5 +1,5 @@
-api=https://valuation-raises-textbooks-devon.trycloudflare.com
-ctl=https://pump-effects-journalist-trance.trycloudflare.com
-check=000
-ctlcheck=000
-time=2026-12-24T00:37:14Z
+api=https://checkout-limit-ski-dsc.trycloudflare.com
+ctl=https://catalyst-twelve-editorials-opera.trycloudflare.com
+check=200
+ctlcheck=200
+time=2026-12-24T05:41:48Z
