@@ -1,5 +1,5 @@
-api=https://checkout-limit-ski-dsc.trycloudflare.com
-ctl=https://catalyst-twelve-editorials-opera.trycloudflare.com
+api=https://publications-julia-null-settings.trycloudflare.com
+ctl=https://exclude-execute-webpage-continually.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-24T05:41:48Z
+time=2026-12-24T10:44:14Z
