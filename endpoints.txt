@@ -1,5 +1,5 @@
-api=https://solid-goat-mileage-writers.trycloudflare.com
-ctl=https://hospitality-month-deviation-potatoes.trycloudflare.com
+api=https://valuation-raises-textbooks-devon.trycloudflare.com
+ctl=https://pump-effects-journalist-trance.trycloudflare.com
 check=000
 ctlcheck=000
-time=2026-12-23T20:29:46Z
+time=2026-12-24T00:37:14Z
