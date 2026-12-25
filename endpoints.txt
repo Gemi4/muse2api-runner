@@ -1,5 +1,5 @@
-api=https://reads-quantity-union-violin.trycloudflare.com
-ctl=https://malpractice-identical-wait-produce.trycloudflare.com
+api=https://bulletin-drugs-finds-attachments.trycloudflare.com
+ctl=https://pediatric-gcc-proceeds-police.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-24T20:29:11Z
+time=2026-12-25T00:36:54Z
