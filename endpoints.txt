@@ -1,5 +1,5 @@
-api=https://character-divorce-animation-bargains.trycloudflare.com
-ctl=https://effectiveness-magical-rain-joan.trycloudflare.com
+api=https://buddy-ratios-undergraduate-mineral.trycloudflare.com
+ctl=https://wishing-ooo-buck-programs.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-25T05:44:43Z
+time=2026-12-25T10:36:57Z
