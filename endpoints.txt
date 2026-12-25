@@ -1,5 +1,5 @@
-api=https://bulletin-drugs-finds-attachments.trycloudflare.com
-ctl=https://pediatric-gcc-proceeds-police.trycloudflare.com
+api=https://character-divorce-animation-bargains.trycloudflare.com
+ctl=https://effectiveness-magical-rain-joan.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-25T00:36:54Z
+time=2026-12-25T05:44:43Z
