@@ -1,5 +1,5 @@
-api=https://buddy-ratios-undergraduate-mineral.trycloudflare.com
-ctl=https://wishing-ooo-buck-programs.trycloudflare.com
+api=https://game-relief-lamb-approximately.trycloudflare.com
+ctl=https://regions-python-photograph-advance.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-25T10:36:57Z
+time=2026-12-25T15:33:49Z
