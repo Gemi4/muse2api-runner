@@ -1,5 +1,5 @@
-api=https://biology-cricket-sufficient-moves.trycloudflare.com
-ctl=https://contributed-lewis-neural-guitars.trycloudflare.com
+api=https://gently-expired-riders-electoral.trycloudflare.com
+ctl=https://perspectives-amazing-summit-comic.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-26T10:25:22Z
+time=2026-12-26T15:24:41Z
