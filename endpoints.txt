@@ -1,5 +1,5 @@
-api=https://gently-expired-riders-electoral.trycloudflare.com
-ctl=https://perspectives-amazing-summit-comic.trycloudflare.com
+api=https://his-trim-aside-assignment.trycloudflare.com
+ctl=https://optimize-bonus-demands-stadium.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-26T15:24:41Z
+time=2026-12-26T20:23:17Z
