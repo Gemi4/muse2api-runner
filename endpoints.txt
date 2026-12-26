@@ -1,5 +1,5 @@
-api=https://yale-plc-vegetarian-suffered.trycloudflare.com
-ctl=https://definitions-secondary-toys-therapeutic.trycloudflare.com
+api=https://biology-cricket-sufficient-moves.trycloudflare.com
+ctl=https://contributed-lewis-neural-guitars.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-26T05:31:31Z
+time=2026-12-26T10:25:22Z
