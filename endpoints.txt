@@ -1,5 +1,5 @@
-api=https://paste-consolidation-learned-pope.trycloudflare.com
-ctl=https://exhaust-modules-titles-patio.trycloudflare.com
+api=https://focus-per-balance-page.trycloudflare.com
+ctl=https://powered-highlighted-roberts-dude.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-27T15:24:46Z
+time=2026-12-27T20:24:00Z
