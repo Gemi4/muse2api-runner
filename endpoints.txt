@@ -1,5 +1,5 @@
-api=https://sets-deputy-vids-approved.trycloudflare.com
-ctl=https://shell-promoted-tones-checking.trycloudflare.com
+api=https://stretch-ireland-egg-diana.trycloudflare.com
+ctl=https://overhead-spread-pub-airports.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-27T00:34:07Z
+time=2026-12-27T05:35:48Z
