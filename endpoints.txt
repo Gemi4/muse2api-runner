@@ -1,5 +1,5 @@
-api=https://his-trim-aside-assignment.trycloudflare.com
-ctl=https://optimize-bonus-demands-stadium.trycloudflare.com
+api=https://sets-deputy-vids-approved.trycloudflare.com
+ctl=https://shell-promoted-tones-checking.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-26T20:23:17Z
+time=2026-12-27T00:34:07Z
