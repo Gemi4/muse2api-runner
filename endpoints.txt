@@ -1,5 +1,5 @@
-api=https://figured-dense-jose-direction.trycloudflare.com
-ctl=https://myrtle-started-article-precipitation.trycloudflare.com
-check=200
-ctlcheck=200
-time=2026-12-28T10:45:21Z
+api=https://stand-microwave-hoping-preparing.trycloudflare.com
+ctl=https://gentleman-latitude-mind-widescreen.trycloudflare.com
+check=000
+ctlcheck=000
+time=2026-12-28T15:40:24Z
