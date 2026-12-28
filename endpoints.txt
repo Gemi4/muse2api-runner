@@ -1,5 +1,5 @@
-api=https://paths-cached-baseline-climate.trycloudflare.com
-ctl=https://expiration-strategy-apparently-impossible.trycloudflare.com
-check=200
-ctlcheck=200
-time=2026-12-28T00:37:22Z
+api=https://dicke-penalties-carbon-growth.trycloudflare.com
+ctl=https://advert-compound-starsmerchant-minority.trycloudflare.com
+check=000
+ctlcheck=000
+time=2026-12-28T05:52:47Z
