@@ -1,5 +1,5 @@
-api=https://focus-per-balance-page.trycloudflare.com
-ctl=https://powered-highlighted-roberts-dude.trycloudflare.com
+api=https://paths-cached-baseline-climate.trycloudflare.com
+ctl=https://expiration-strategy-apparently-impossible.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-27T20:24:00Z
+time=2026-12-28T00:37:22Z
