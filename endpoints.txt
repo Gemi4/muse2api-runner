@@ -1,5 +1,5 @@
-api=https://dicke-penalties-carbon-growth.trycloudflare.com
-ctl=https://advert-compound-starsmerchant-minority.trycloudflare.com
-check=000
-ctlcheck=000
-time=2026-12-28T05:52:47Z
+api=https://figured-dense-jose-direction.trycloudflare.com
+ctl=https://myrtle-started-article-precipitation.trycloudflare.com
+check=200
+ctlcheck=200
+time=2026-12-28T10:45:21Z
