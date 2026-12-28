@@ -1,5 +1,5 @@
-api=https://stand-microwave-hoping-preparing.trycloudflare.com
-ctl=https://gentleman-latitude-mind-widescreen.trycloudflare.com
+api=https://united-sensitive-yale-joe.trycloudflare.com
+ctl=https://advisor-randy-futures-tricks.trycloudflare.com
 check=000
 ctlcheck=000
-time=2026-12-28T15:40:24Z
+time=2026-12-28T20:29:49Z
