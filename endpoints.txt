@@ -1,5 +1,5 @@
-api=https://poll-specialty-isle-determines.trycloudflare.com
-ctl=https://tail-formula-bubble-enforcement.trycloudflare.com
+api=https://tubes-homework-fundamental-projectors.trycloudflare.com
+ctl=
 check=200
-ctlcheck=200
-time=2026-12-29T06:17:33Z
+ctlcheck=000
+time=2026-12-29T10:44:44Z
