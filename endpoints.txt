@@ -1,5 +1,5 @@
-api=https://overall-consisting-folder-spreading.trycloudflare.com
-ctl=https://enhancing-expiration-priced-hybrid.trycloudflare.com
+api=https://poll-specialty-isle-determines.trycloudflare.com
+ctl=https://tail-formula-bubble-enforcement.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-29T01:04:06Z
+time=2026-12-29T06:17:33Z
