@@ -1,5 +1,5 @@
-api=https://tubes-homework-fundamental-projectors.trycloudflare.com
-ctl=
-check=200
+api=https://logo-shape-short-entries.trycloudflare.com
+ctl=https://mounts-rehabilitation-lounge-accept.trycloudflare.com
+check=000
 ctlcheck=000
-time=2026-12-29T10:44:44Z
+time=2026-12-29T15:40:00Z
