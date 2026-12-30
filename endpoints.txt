@@ -1,5 +1,5 @@
-api=https://exclusively-own-birds-bonus.trycloudflare.com
-ctl=https://cancel-numbers-useful-vsnet.trycloudflare.com
+api=https://loans-considerable-minerals-ministries.trycloudflare.com
+ctl=https://describe-she-acoustic-reporting.trycloudflare.com
 check=000
 ctlcheck=000
-time=2026-12-30T12:32:02Z
+time=2026-12-30T21:02:01Z
