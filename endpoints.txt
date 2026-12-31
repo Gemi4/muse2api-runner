@@ -1,5 +1,5 @@
-api=https://from-arise-firewire-bracelet.trycloudflare.com
-ctl=https://innovations-telecommunications-sit-commerce.trycloudflare.com
+api=https://largely-propose-beverly-disciplinary.trycloudflare.com
+ctl=https://elvis-marshall-muslim-pest.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-31T04:51:05Z
+time=2026-12-31T12:52:04Z
