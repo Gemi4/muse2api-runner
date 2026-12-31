@@ -1,5 +1,5 @@
-api=https://loans-considerable-minerals-ministries.trycloudflare.com
-ctl=https://describe-she-acoustic-reporting.trycloudflare.com
-check=000
-ctlcheck=000
-time=2026-12-30T21:02:01Z
+api=https://from-arise-firewire-bracelet.trycloudflare.com
+ctl=https://innovations-telecommunications-sit-commerce.trycloudflare.com
+check=200
+ctlcheck=200
+time=2026-12-31T04:51:05Z
