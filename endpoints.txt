@@ -1,5 +1,5 @@
-api=https://largely-propose-beverly-disciplinary.trycloudflare.com
-ctl=https://elvis-marshall-muslim-pest.trycloudflare.com
+api=https://column-loaded-blvd-dec.trycloudflare.com
+ctl=https://treasure-disciplines-metallic-cheque.trycloudflare.com
 check=200
 ctlcheck=200
-time=2026-12-31T12:52:04Z
+time=2026-12-31T21:11:12Z
