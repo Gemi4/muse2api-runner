@@ -1,5 +1,5 @@
-api=https://casey-amongst-audio-streaming.trycloudflare.com
-ctl=https://core-lanes-implemented-reserve.trycloudflare.com
+api=https://consultant-monkey-clothing-arch.trycloudflare.com
+ctl=https://network-barnes-mate-portable.trycloudflare.com
 check=200
 ctlcheck=200
-time=2027-01-01T05:08:14Z
+time=2027-01-01T17:55:06Z
