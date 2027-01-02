@@ -1,5 +1,5 @@
-api=https://consultant-monkey-clothing-arch.trycloudflare.com
-ctl=https://network-barnes-mate-portable.trycloudflare.com
+api=https://luck-sets-racial-soldier.trycloudflare.com
+ctl=https://side-exclusion-post-metro.trycloudflare.com
 check=200
 ctlcheck=200
-time=2027-01-01T17:55:06Z
+time=2027-01-02T01:02:57Z
